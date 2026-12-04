@@ -1,0 +1,33 @@
+@ProgettoAPI_HostAddress = http://localhost:5144
+@JwtToken = YOUR_JWT_TOKEN_HERE
+
+### Autenticazione JWT (copia il token dalla risposta)
+POST {{ProgettoAPI_HostAddress}}/api/Login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "YOUR_DEV_PASSWORD"
+}
+
+### Elenco Aule
+GET {{ProgettoAPI_HostAddress}}/api/Aula
+Authorization: Bearer {{JwtToken}}
+
+### Crea Aula (ruolo Admin)
+POST {{ProgettoAPI_HostAddress}}/api/Aula
+Authorization: Bearer {{JwtToken}}
+Content-Type: application/json
+
+{
+  "nomeAula": "Aula 101",
+  "capienza": 28
+}
+
+### Elenco Docenti
+GET {{ProgettoAPI_HostAddress}}/api/Docente
+Authorization: Bearer {{JwtToken}}
+
+### Elenco Studenti
+GET {{ProgettoAPI_HostAddress}}/api/Studente
+Authorization: Bearer {{JwtToken}}

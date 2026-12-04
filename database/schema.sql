@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS Scuola
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE Scuola;
+
+CREATE TABLE IF NOT EXISTS Aula (
+    Id INT NOT NULL AUTO_INCREMENT,
+    NomeAula VARCHAR(50) NOT NULL,
+    Capienza INT NOT NULL,
+    IsEliminato TINYINT(1) NOT NULL DEFAULT 0,
+    PRIMARY KEY (Id)
+);
+
+CREATE TABLE IF NOT EXISTS Docente (
+    Id INT NOT NULL AUTO_INCREMENT,
+    CodiceFiscale VARCHAR(16) NOT NULL,
+    Nome VARCHAR(50) NOT NULL,
+    Cognome VARCHAR(50) NOT NULL,
+    Sesso INT NOT NULL,
+    DataNascita DATE NOT NULL,
+    AnzianitaServizio INT NOT NULL,
+    Stipendio DECIMAL(18, 2) NOT NULL,
+    PRIMARY KEY (Id)
+);
+
+CREATE TABLE IF NOT EXISTS Studente (
+    Id INT NOT NULL AUTO_INCREMENT,
+    CodiceFiscale VARCHAR(16) NOT NULL,
+    Nome VARCHAR(50) NOT NULL,
+    Cognome VARCHAR(50) NOT NULL,
+    Sesso INT NOT NULL,
+    DataNascita DATE NOT NULL,
+    AnnoClasse INT NOT NULL,
+    FkAula INT NULL,
+    PRIMARY KEY (Id),
+    CONSTRAINT FK_Studente_Aula FOREIGN KEY (FkAula) REFERENCES Aula (Id)
+);
